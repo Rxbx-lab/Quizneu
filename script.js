@@ -31,6 +31,8 @@ function nextFrage(){
 
     let ButtonSelected = false
 
+    let buttons = []
+
     // Antwortbuttons erstellen
     for (let i = 0; i < 4; i++) {
         let button = document.createElement('button')
@@ -45,21 +47,48 @@ function nextFrage(){
             button.dataset.correct = false
         }
 
+        button.dataset.selected = false
+
         button.addEventListener('click', () => {
 
-            // Schauen ob Button schon ausgewählt ist
+            // Schauen ob Button schon ausgewählt ist und wenn nicht markieren
             if(!ButtonSelected){
                 button.style.backgroundColor = "Red"
                 ButtonSelected = true
-                console.log(button.dataset.correct)
+                buttons[i].dataset.selected = true
+
+                if(ButtonSelected){
+                    let weiterButton = document.createElement('button')
+                    let divweiter = document.createElement('div')
+            
+                    weiterButton.id = 'button'
+                    weiterButton.innerHTML = "Weiter"
+
+                    divweiter.classList.add('divweiter')
+            
+                    divweiter.append(weiterButton)
+                    mainElement.append(divweiter)
+                    console.log("weiter")
+                }
+                
+            }else{
+                for(let f = 0; f < 4; f++){
+                    if(buttons[f].dataset.selected == "true"){
+                        buttons[f].dataset.selected = false
+                        buttons[f].style.backgroundColor = "rgb(84, 88, 122)"
+                    }
+                }  
+                button.dataset.selected = true
+                button.style.backgroundColor = "Red"
             }
 
         })
 
         div.append(button)
-        
+        buttons.push(button)
     }
     mainElement.append(div)
+
 
     
 }

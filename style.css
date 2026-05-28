@@ -48,6 +48,7 @@ body{
     border-radius: 16px;
     height: 50px;
     width: 200px;
+
     
 }
 .antworten{
@@ -62,4 +63,10 @@ body{
     font-size: 24px;
     background-color: rgb(84, 88, 122);
     color: rgb(129, 243, 234);
+}
+.divweiter{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
