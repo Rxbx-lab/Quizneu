@@ -1,19 +1,17 @@
 body{
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     background-color: rgb(71, 91, 156);
+    margin: 0;
+    padding: 0;
 }
-
-
 .article{
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;  
     background-color: rgb(99, 126, 214);
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
+    margin: 0;
+    
 }
 .header{
     font-size: 36px;
@@ -51,4 +49,17 @@ body{
     height: 50px;
     width: 200px;
     
+}
+.antworten{
+    display: grid;
+    grid-template-columns: 400px 400px; 
+    grid-template-rows: 50px 50px; 
+    justify-content: center;
+    padding: 50px;
+    gap: 5px;
+}
+.AnButton{
+    font-size: 24px;
+    background-color: rgb(84, 88, 122);
+    color: rgb(129, 243, 234);
 }
