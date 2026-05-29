@@ -97,9 +97,10 @@ function nextFrage(){
                     weiterButton.innerHTML = "Weiter"
 
                     weiterButton.addEventListener('click', () => {
+                        weiterButton.disabled = true
 
                         for (let j = 0; j < 4; j++) {
-
+                            buttons[j].disabled = true
                             if(buttons[j].dataset.correct == "true" && buttons[j].dataset.selected == "true"){
                                 Punkte++
                                 buttons[j].style.backgroundColor ="Green" 
@@ -112,7 +113,9 @@ function nextFrage(){
                             }
                                 
                         }
-
+                        weiterButton.textContent = "3"
+                        setTimeout(() => {weiterButton.textContent = "2"}, 1000)
+                        setTimeout(() => {weiterButton.textContent = "1"}, 2000)  
                         setTimeout(() =>{
                             Fragenindex++
                             nextFrage()
