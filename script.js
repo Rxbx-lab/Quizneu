@@ -78,7 +78,7 @@ function nextFrage(){
 
     //Schauen ob Quiz zuende ist
     if(Fragenindex >= Fragen.length){
-        h1.innerHTML = " Glückwunsch deine Punktzahl lautet " + Punkte 
+        h1.innerHTML = " Glückwunsch deine Punktzahl lautet " + Punkte + "/10" 
         header.append(h1) 
         header.classList.add('header')
         
@@ -130,6 +130,7 @@ function nextFrage(){
                 buttons[i].dataset.selected = true
 
                 if(ButtonSelected){
+                    // WeiterButton erstellen
                     let weiterButton = document.createElement('button')
                     let divweiter = document.createElement('div')
             
@@ -140,11 +141,15 @@ function nextFrage(){
                         weiterButton.disabled = true
 
                         for (let j = 0; j < 4; j++) {
+
                             buttons[j].disabled = true
+                            
+                            // Schauen ob antwort richtig ist  
                             if(buttons[j].dataset.correct == "true" && buttons[j].dataset.selected == "true"){
                                 Punkte++
-                                buttons[j].style.backgroundColor ="Green" 
+                                buttons[j].style.backgroundColor ="Green"
 
+                                // Wenn Antwort falsch ist
                             }else if(buttons[j].dataset.selected == "true" && buttons[j].dataset.correct == "false"){
 
                                 buttons[j].style.backgroundColor = "Red"
@@ -153,6 +158,7 @@ function nextFrage(){
                             }
                                 
                         }
+                        // Timer nach 3s gehts weiter  
                         weiterButton.textContent = "3"
                         setTimeout(() => {weiterButton.textContent = "2"}, 1000)
                         setTimeout(() => {weiterButton.textContent = "1"}, 2000)  
@@ -171,6 +177,7 @@ function nextFrage(){
                     
                 }
                 
+            //Wenn schon einer ausgewählt ist
             }else{
                 for(let f = 0; f < 4; f++){
                     if(buttons[f].dataset.selected == "true"){
@@ -188,7 +195,5 @@ function nextFrage(){
         buttons.push(button)
     }
     mainElement.append(div)
-
-
-    
+  
 }
