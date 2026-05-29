@@ -1,19 +1,53 @@
 let Fragenindex = 0
+let Punkte = 0
 const Fragen = [{
-    frage: "Was ist die Hauptstadt von Deutschland",
-    antworten: ["Paris", "Berlin", "Madrid", "Bonn"],
-    richtig: 1
-}]
+        frage: "Was ist die Hauptstadt von Deutschland",
+        antworten: ["München", "Berlin", "Madrid", "Bonn"],
+        richtig: 1
+    },
+    {
+        frage: "Was ist die Hauptstadt von Frankreich",
+        antworten: ["Lyon", "Berlin", "Madrid", "Paris"],
+        richtig: 3       
+    }
+]
 
 
 function nextFrage(){
+
+
     // Seite frei machen
     document.querySelector('article').remove()
-    document.querySelector('antworten')
+    let alteAntworten = document.querySelector('.antworten')
+    let AButton = document.querySelector('.divweiter')
 
+    if(AButton){
+        AButton.remove()
+    }
+
+    if(alteAntworten){
+        alteAntworten.remove()
+    }
+
+    // neue Elemente erstellen
     let article = document.createElement('article')
     let header = document.createElement('header')
     let h1 = document.createElement('h1')
+
+    let mainElement = document.querySelector('main')
+
+    //Schauen ob Quiz zuende ist
+    if(Fragenindex >= Fragen.length){
+        h1.innerHTML = " Glückwunsch deine Punktzahl lautet " + Punkte 
+        header.append(h1) 
+        header.classList.add('header')
+        
+        article.append(header)
+        article.classList.add('article')
+        
+        mainElement.append(article)
+        return
+    }
 
     h1.textContent = Fragen[Fragenindex].frage
     header.append(h1)
@@ -21,8 +55,6 @@ function nextFrage(){
 
     article.append(header)
     article.classList.add('article')
-
-    let mainElement = document.querySelector('main')
 
     mainElement.append(article) 
 
@@ -53,7 +85,7 @@ function nextFrage(){
 
             // Schauen ob Button schon ausgewählt ist und wenn nicht markieren
             if(!ButtonSelected){
-                button.style.backgroundColor = "Red"
+                button.style.backgroundColor = "rgb(212, 154, 0)"
                 ButtonSelected = true
                 buttons[i].dataset.selected = true
 
@@ -64,11 +96,36 @@ function nextFrage(){
                     weiterButton.id = 'button'
                     weiterButton.innerHTML = "Weiter"
 
+                    weiterButton.addEventListener('click', () => {
+
+                        for (let j = 0; j < 4; j++) {
+
+                            if(buttons[j].dataset.correct == "true" && buttons[j].dataset.selected == "true"){
+                                Punkte++
+                                buttons[j].style.backgroundColor ="Green" 
+
+                            }else if(buttons[j].dataset.selected == "true" && buttons[j].dataset.correct == "false"){
+
+                                buttons[j].style.backgroundColor = "Red"
+                                let ausButton = buttons.find(b => b.dataset.correct === "true")
+                                ausButton.style.backgroundColor = "Green"
+                            }
+                                
+                        }
+
+                        setTimeout(() =>{
+                            Fragenindex++
+                            nextFrage()
+                            return
+                        }, 3000)
+
+                    })
+
                     divweiter.classList.add('divweiter')
             
                     divweiter.append(weiterButton)
                     mainElement.append(divweiter)
-                    console.log("weiter")
+                    
                 }
                 
             }else{
@@ -79,7 +136,7 @@ function nextFrage(){
                     }
                 }  
                 button.dataset.selected = true
-                button.style.backgroundColor = "Red"
+                button.style.backgroundColor = "rgb(212, 154, 0)"
             }
 
         })
