@@ -1,17 +1,57 @@
 let Fragenindex = 0
 let Punkte = 0
-const Fragen = [{
-        frage: "Was ist die Hauptstadt von Deutschland",
-        antworten: ["München", "Berlin", "Madrid", "Bonn"],
-        richtig: 1
+const Fragen = [
+    {
+        frage: "Welches Element hat die höchste Dichte aller stabilen Elemente im Periodensystem?",
+        antworten: ["Gold", "Blei", "Osmium", "Platin"],
+        richtig: 2 // Osmium
     },
     {
-        frage: "Was ist die Hauptstadt von Frankreich",
-        antworten: ["Lyon", "Berlin", "Madrid", "Paris"],
-        richtig: 3       
+        frage: "In welchem Jahr begann die Französische Revolution mit dem Sturm auf die Bastille?",
+        antworten: ["1789", "1793", "1804", "1776"],
+        richtig: 0 // 1789
+    },
+    {
+        frage: "Welches ist das flächenmäßig kleinste Land Afrikas?",
+        antworten: ["Gambia", "Seychellen", "Kap Verde", "Mauritius"],
+        richtig: 1 // Seychellen
+    },
+    {
+        frage: "Wie viele Herzen hat ein Oktopus?",
+        antworten: ["Eins", "Zwei", "Drei", "Vier"],
+        richtig: 2 // Drei
+    },
+    {
+        frage: "Wer gilt als der Erfinder der Programmiersprache 'Python'?",
+        antworten: ["Dennis Ritchie", "Guido van Rossum", "Linus Torvalds", "Bjarne Stroustrup"],
+        richtig: 1 // Guido van Rossum
+    },
+    {
+        frage: "Welcher berühmte Maler erschuf das Kunstwerk 'Die Beständigkeit der Erinnerung' (mit den schmelzenden Uhren)?",
+        antworten: ["Pablo Picasso", "Vincent van Gogh", "Salvador Dalí", "Claude Monet"],
+        richtig: 2 // Salvador Dalí
+    },
+    {
+        frage: "Welches Phänomen beschreibt die scheinbare Frequenzänderung einer Welle, wenn sich Quelle oder Beobachter bewegen?",
+        antworten: ["Doppler-Effekt", "Photoelektrischer Effekt", "Casimir-Effekt", "Tyndall-Effekt"],
+        richtig: 0 // Doppler-Effekt
+    },
+    {
+        frage: "Welcher Tiefseegraben gilt als die tiefste bekannte Stelle der Weltmeere?",
+        antworten: ["Puerto-Rico-Graben", "Marianengraben", "Tongagraben", "Sundagraben"],
+        richtig: 1 // Marianengraben
+    },
+    {
+        frage: "Welches Land schenkte den USA im Jahr 1886 die weltberühmte Freiheitsstatue?",
+        antworten: ["Großbritannien", "Spanien", "Frankreich", "Deutschland"],
+        richtig: 2 // Frankreich
+    },
+    {
+        frage: "Aus welcher Sprache stammt das Wort 'Roboter' ursprünglich ab (abgeleitet von 'robota' für Frohndienst)?",
+        antworten: ["Tschechisch", "Russisch", "Latein", "Griechisch"],
+        richtig: 0 // Tschechisch
     }
 ]
-
 
 function nextFrage(){
 
