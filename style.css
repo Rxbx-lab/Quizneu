@@ -41,7 +41,7 @@ body{
 #Impressum{
     margin: 20px;
 }
-#button{
+.start-button{
     background-color: yellow;
     border: 2px solid yellow;
     font-size: 32px;
